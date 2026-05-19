@@ -1,0 +1,14 @@
+node_modules/
+.git/
+.vscode/
+coverage/
+terraform/
+test/
+dist/
+out/
+.npm/
+.next/
+logs/*.log
+*.tsbuildinfo
+package-lock.json
+*.yml

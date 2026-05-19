@@ -1,65 +1,65 @@
-import React from 'react';
 import {
   MediaDeviceMenu,
   TrackReference,
   TrackToggle,
   useLocalParticipant,
   VideoTrack,
-} from '@livekit/components-react';
-import { BackgroundBlur, VirtualBackground } from '@livekit/track-processors';
-import { isLocalTrack, LocalTrackPublication, Track } from 'livekit-client';
-import Desk from '../public/background-images/samantha-gades-BlIhVfXbi9s-unsplash.jpg';
-import Nature from '../public/background-images/ali-kazal-tbw_KQE3Cbg-unsplash.jpg';
+} from '@livekit/components-react'
+import { BackgroundBlur, VirtualBackground } from '@livekit/track-processors'
+import { isLocalTrack, LocalTrackPublication, Track } from 'livekit-client'
+import React from 'react'
+// import Nature from '../public/background-images/ali-kazal-tbw_KQE3Cbg-unsplash.jpg'
+// import Desk from '../public/background-images/samantha-gades-BlIhVfXbi9s-unsplash.jpg'
 
 // Background image paths
 const BACKGROUND_IMAGES = [
-  { name: 'Desk', path: Desk },
-  { name: 'Nature', path: Nature },
-];
+  { name: 'Desk', path: './background-images/samantha-gades-BlIhVfXbi9s-unsplash.jpg' },
+  { name: 'Nature', path: './background-images/ali-kazal-tbw_KQE3Cbg-unsplash.jpg' },
+]
 
 // Background options
-type BackgroundType = 'none' | 'blur' | 'image';
+type BackgroundType = 'none' | 'blur' | 'image'
 
 export function CameraSettings() {
-  const { cameraTrack, localParticipant } = useLocalParticipant();
+  const { cameraTrack, localParticipant } = useLocalParticipant()
   const [backgroundType, setBackgroundType] = React.useState<BackgroundType>(
     (cameraTrack as LocalTrackPublication)?.track?.getProcessor()?.name === 'background-blur'
       ? 'blur'
       : (cameraTrack as LocalTrackPublication)?.track?.getProcessor()?.name === 'virtual-background'
         ? 'image'
         : 'none',
-  );
+  )
 
   const [virtualBackgroundImagePath, setVirtualBackgroundImagePath] = React.useState<string | null>(
     null,
-  );
+  )
 
   const camTrackRef: TrackReference | undefined = React.useMemo(() => {
     return cameraTrack
       ? { participant: localParticipant, publication: cameraTrack, source: Track.Source.Camera }
-      : undefined;
-  }, [localParticipant, cameraTrack]);
+      : undefined
+  }, [localParticipant, cameraTrack])
 
   const selectBackground = (type: BackgroundType, imagePath?: string) => {
-    setBackgroundType(type);
+    setBackgroundType(type)
     if (type === 'image' && imagePath) {
-      setVirtualBackgroundImagePath(imagePath);
+      setVirtualBackgroundImagePath(imagePath)
     } else if (type !== 'image') {
-      setVirtualBackgroundImagePath(null);
+      setVirtualBackgroundImagePath(null)
     }
-  };
+  }
 
   React.useEffect(() => {
     if (isLocalTrack(cameraTrack?.track)) {
       if (backgroundType === 'blur') {
-        cameraTrack.track?.setProcessor(BackgroundBlur());
+        cameraTrack.track?.setProcessor(BackgroundBlur())
       } else if (backgroundType === 'image' && virtualBackgroundImagePath) {
-        cameraTrack.track?.setProcessor(VirtualBackground(virtualBackgroundImagePath));
+        cameraTrack.track?.setProcessor(VirtualBackground(virtualBackgroundImagePath))
       } else {
-        cameraTrack.track?.stopProcessor();
+        cameraTrack.track?.stopProcessor()
       }
     }
-  }, [cameraTrack, backgroundType, virtualBackgroundImagePath]);
+  }, [cameraTrack, backgroundType, virtualBackgroundImagePath])
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -171,5 +171,5 @@ export function CameraSettings() {
         </div>
       </div>
     </div>
-  );
+  )
 }

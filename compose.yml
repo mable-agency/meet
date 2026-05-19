@@ -1,0 +1,23 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      PORT: 3010
+      LIVEKIT_URL: ${LIVEKIT_URL:-}
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-}
+    ports:
+      - 3010:3010/tcp
+    develop:
+      watch:
+        - action: rebuild
+          path: ./
+          ignore:
+            - .github/
+            - .vscode/
+            - coverage/
+            - node_modules/
+            - gql/
+            - terraform/
